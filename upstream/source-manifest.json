@@ -1,0 +1,103 @@
+{
+  "repository": "https://github.com/sstsuji/Boys-function-GPU-library",
+  "ref": "main",
+  "fetched_at": "2026-11-01",
+  "transport": "GitHub connector (git clone unavailable: DNS)",
+  "files": [
+    {
+      "path": "Makefile",
+      "git_blob_sha1": "f12e163ae15e3c903650b68f92ff41b7ebea2c41",
+      "size": 1784
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha1": "e5e65139a4611fad0f24bd922caf60f24dfb5d55",
+      "size": 2724
+    },
+    {
+      "path": "include/constants.h",
+      "git_blob_sha1": "32249fe6f9dcd8bdf0373d93a6923ccc42b7c906",
+      "size": 780
+    },
+    {
+      "path": "include/device.cuh",
+      "git_blob_sha1": "0854770a96808f2f970e66ee69b6c45269a6b16d",
+      "size": 969
+    },
+    {
+      "path": "include/host.h",
+      "git_blob_sha1": "84ec094e9d06e23703f9151a4b6383f096b1f8e2",
+      "size": 727
+    },
+    {
+      "path": "include/mp.h",
+      "git_blob_sha1": "9125206ef7b33d4608b0fd77424eb69050c342da",
+      "size": 882
+    },
+    {
+      "path": "LICENSE/GPLv2.txt",
+      "git_blob_sha1": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "size": 18092
+    },
+    {
+      "path": "LICENSE/LGPLv3.txt",
+      "git_blob_sha1": "0a041280bd00a9d068f503b8ee7ce35214bd24a1",
+      "size": 7652
+    },
+    {
+      "path": "src/d_bulk.cu",
+      "git_blob_sha1": "07482e50d408d87635ab77a8fe13c78761929aeb",
+      "size": 5666
+    },
+    {
+      "path": "src/d_incremental.cu",
+      "git_blob_sha1": "30cb2e8523df17fefceef8415d29a95a28889d30",
+      "size": 3482
+    },
+    {
+      "path": "src/d_key.cu",
+      "git_blob_sha1": "0d6c8c210b5bbc8875a31a3e162f8d68d2035ee8",
+      "size": 1096
+    },
+    {
+      "path": "src/d_single.cu",
+      "git_blob_sha1": "1b22a91cd06c95efe27aa3a7fd6811d04f1e9c04",
+      "size": 3008
+    },
+    {
+      "path": "src/h_bulk.cu",
+      "git_blob_sha1": "f8ce18b8639d4a99d0234ceffa1d59226d49e2da",
+      "size": 2228
+    },
+    {
+      "path": "src/h_incremental.cpp",
+      "git_blob_sha1": "e86ecca8c5e426fd7a499e4d26ae89a795b9d213",
+      "size": 3340
+    },
+    {
+      "path": "src/h_single.cpp",
+      "git_blob_sha1": "4f23683571cdf21474d9b8d273e598c05747eef6",
+      "size": 2572
+    },
+    {
+      "path": "src/main.cu",
+      "git_blob_sha1": "3effce515434d9ee811bcc258aede1d008686e74",
+      "size": 3251
+    },
+    {
+      "path": "src/mp.cu",
+      "git_blob_sha1": "e22de0291feaddc01fab93221f677977909f4448",
+      "size": 5193
+    },
+    {
+      "path": "run/bulk.sh",
+      "git_blob_sha1": "404960f3c14355d180ffd67d8daf2b31770a3c2c",
+      "size": 519
+    },
+    {
+      "path": "run/taylor.sh",
+      "git_blob_sha1": "f76cd149aba9598d27714b3c53635295c5d509be",
+      "size": 1127
+    }
+  ]
+}
