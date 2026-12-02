@@ -8,9 +8,10 @@ import re
 import shutil
 import subprocess
 import prepare
+from prepare_gpumultisplit import prepare_headers
 
 ROOT = Path(__file__).resolve().parents[1]
-VARIANTS = ('multisplit_fallback', 'onesweep_full', 'onesweep_circular',
+VARIANTS = ('multisplit_authors', 'multisplit_fallback', 'onesweep_full', 'onesweep_circular',
             'unsorted', 'cub_full', 'cub_bits', 'multisplit')
 
 def once(text, before, after):
@@ -49,10 +50,13 @@ def build(variant, arch, generate_only=False, max_power=22):
     if variant == 'cub_bits':
         text = re.sub(r'(CUDA_CHECK\(cub::DeviceRadixSort::SortPairsDescending\(.*?)num_inputs\)\);',
             r'\1num_inputs, 0, scenario == "single" ? 7 : 8));', text, flags=re.S)
-    custom = variant in ('multisplit','multisplit_fallback','onesweep_full','onesweep_circular')
+    custom = variant in ('multisplit','multisplit_fallback','onesweep_full','onesweep_circular','multisplit_authors')
     onesweep = variant.startswith('onesweep_')
+    authors = variant == 'multisplit_authors'
     if custom:
-        if onesweep:
+        if authors:
+            constructor = 'boys_opt::AuthorsMultisplit optimized(num_inputs, scenario == "single" ? 50 : 75);'
+        elif onesweep:
             constructor = 'boys_opt::OneSweep optimized(num_inputs, scenario == "single" ? 50 : 75);'
         else:
             constructor = ('boys_opt::Multisplit optimized(num_inputs, scenario == "single" ? 50 : 75, '
@@ -71,10 +75,14 @@ def build(variant, arch, generate_only=False, max_power=22):
                     '        kernel_time["sort"] += elapsed_time;\n        optimized.accumulate();')
         text = once(text, '    kernel_time["key"] /= num_samples;',
                     '    optimized.print(num_samples);\n    kernel_time["key"] /= num_samples;')
-        header = 'boys_onesweep.cuh' if onesweep else 'boys_multisplit.cuh'
+        header = 'boys_multisplit_authors.cuh' if authors else ('boys_onesweep.cuh' if onesweep else 'boys_multisplit.cuh')
         text = '#include "'+header+'"\n' + text
         shutil.copy2(ROOT / 'include' / header, dest / 'include')
-        if onesweep:
+        if authors:
+            prepare_headers(dest / 'include/gpumultisplit')
+            flags=[f'-DCOMPUTE__={arch}', f'-I{dest}/include/gpumultisplit']
+            commands=[[cmd[0],*flags,*cmd[1:]] for cmd in commands]
+        elif onesweep:
             target = dest / 'include/ParallelPrimitives';target.mkdir()
             for name in ['RadixSortConfigs.h','RadixSortKernels.h']:
                 shutil.copy2(ROOT/'third_party/orochi/ParallelPrimitives'/name,target/name)

@@ -40,5 +40,152 @@
         "sha256": "2afa5df046262ad41f354b1bce953906d5f9fbfac4b729a7c46c75aee4b1e99e"
       }
     ]
+  },
+  {
+    "repository": "owensgroup/GpuMultisplit",
+    "commit": "cd529b6495cdb91237a27acba0e876aec409c6a1",
+    "paper": "GPU Multisplit: an extended study of a parallel algorithm, DOI 10.1145/3108139",
+    "files": [
+      {
+        "path": "third_party/gpumultisplit/LICENSE.md",
+        "upstream_path": "LICENSE.md",
+        "sha256": "ce12845c9b34ce56748bfe971e673a418fb1f2a9927f82b0ee375ac0013ec19d"
+      },
+      {
+        "path": "third_party/gpumultisplit/README.md",
+        "upstream_path": "README.md",
+        "sha256": "58323279b32ed703e0daa57ad14f4c514d37d58d892899da937eb33218fd1d94"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/api/bms_api.h",
+        "upstream_path": "src/api/bms_api.h",
+        "sha256": "af88b2fef5a5162a3da33b333604d224e12a3859095a5018b22d11352bfcdb10"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/api/multisplit.cuh",
+        "upstream_path": "src/api/multisplit.cuh",
+        "sha256": "0b9d739f51f24e71965a384fbad55b357a2ef203518afc2475cc6c3beba4f076"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/api/multisplit_sort.cuh",
+        "upstream_path": "src/api/multisplit_sort.cuh",
+        "sha256": "5aee0bdd4f0bf852efbe6c090da9641d8d1f439f9667688b752b712a3bddd190"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/api/multisplit_sort_pairs.cuh",
+        "upstream_path": "src/api/multisplit_sort_pairs.cuh",
+        "sha256": "3b5c341298423118be0f1795a25498dfb2397cb32d716c7a5aa5c8def911967f"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/api/wms_api.h",
+        "upstream_path": "src/api/wms_api.h",
+        "sha256": "c288b8b8a891ae7f0d697c2bfc04d8f651723cd689532577ce8fb6351fbe5495"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/config/config_bms.h",
+        "upstream_path": "src/config/config_bms.h",
+        "sha256": "f4261e4bddec4cb7b57605298d8197daf8c3de94870f3c1983e5c5f3d4eef3a3"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/config/config_wms.h",
+        "upstream_path": "src/config/config_wms.h",
+        "sha256": "343e3501092b50726757b0e3cc294cf52777cf650c69fed6a2a50de5206a7154"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/cpu_functions.h",
+        "upstream_path": "src/cpu_functions.h",
+        "sha256": "b7d079f567bf8f8c2208b3e847e5373d92c873ae836fb59d09e7bd2a9b86524c"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/gpu_functions.cuh",
+        "upstream_path": "src/gpu_functions.cuh",
+        "sha256": "01fe3171f1b49eb03317b65c88b4b5981b3738ea123df74bad5bd0dd96208994"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/RBsort/reduced_bit_sort.cuh",
+        "upstream_path": "src/kernels/RBsort/reduced_bit_sort.cuh",
+        "sha256": "5daf6e2f575c6abd026120a186fd2dbd4dd06dd40465eb5190814bf668f8416f"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/bms/bms_postscan.cuh",
+        "upstream_path": "src/kernels/bms/bms_postscan.cuh",
+        "sha256": "ae1419536a5a4d3cd29aa987270a9d888cf5ab577395893e50611edec760167f"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/bms/bms_postscan_pairs.cuh",
+        "upstream_path": "src/kernels/bms/bms_postscan_pairs.cuh",
+        "sha256": "0698361779b1535a0b18d7f5cef6f52f1470d64839ba6b1e35c80220c482ea36"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/bms/bms_prescan.cuh",
+        "upstream_path": "src/kernels/bms/bms_prescan.cuh",
+        "sha256": "d3a22a1347f3286077bbd0030c387640bb0377fd1708dd435f15f7cbe0a326af"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/compaction/multisplit2_compaction.cuh",
+        "upstream_path": "src/kernels/compaction/multisplit2_compaction.cuh",
+        "sha256": "32104da15430c2e846cdde25dffe91feb80a5266799ffeb39971b10aca3f1e53"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/histogram/multisplit2_histograms.cuh",
+        "upstream_path": "src/kernels/histogram/multisplit2_histograms.cuh",
+        "sha256": "cb108bf01977be722151ffe5374c2fceb87fc0decadb1b2d2ec6cc23049b1e03"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/wms/wms_postscan.cuh",
+        "upstream_path": "src/kernels/wms/wms_postscan.cuh",
+        "sha256": "711f91febf998ec5c1e08c1249251cd972b1c8b916b99d89a14c29f1b14317e7"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/wms/wms_postscan_pairs.cuh",
+        "upstream_path": "src/kernels/wms/wms_postscan_pairs.cuh",
+        "sha256": "5b1c4112e78870282e2f354ce632e8d3066ff3cf462261de54fc9f100286b955"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/kernels/wms/wms_prescan.cuh",
+        "upstream_path": "src/kernels/wms/wms_prescan.cuh",
+        "sha256": "64442e15daeaf1ca0015f3fdcbdcaa51452f61e9d93d24417fc48ebef8202540"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/main/main_bms.cu",
+        "upstream_path": "src/main/main_bms.cu",
+        "sha256": "0df141dd64b665e685bc94bf8704e5686a4236551d4940dd92a9f212e6f0dc3f"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/main/main_compaction.cu",
+        "upstream_path": "src/main/main_compaction.cu",
+        "sha256": "27277d66267e8456b965189d4d31deda39fabe3eb125864296c322ffdb408c81"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/main/main_histogram.cu",
+        "upstream_path": "src/main/main_histogram.cu",
+        "sha256": "7c176cef78196e976b5ec83fb6315bfec38a730a598e0a32a2703ef4f25d3847"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/main/main_multisplit.cu",
+        "upstream_path": "src/main/main_multisplit.cu",
+        "sha256": "53437c0ccfd4191abad2d317c3c7507d2455fe1c252f538650600132287c5625"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/main/main_sort.cu",
+        "upstream_path": "src/main/main_sort.cu",
+        "sha256": "8ed9c3e534d4eba289b560049e8ef8d8685936cb3ddaebca09766790d5198da3"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/main/main_sort_pairs.cu",
+        "upstream_path": "src/main/main_sort_pairs.cu",
+        "sha256": "f0dbb4554fbb28d7abd313c1ebc095ccafe96ca9fd4d2d0de81490b908e7307b"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/main/main_wms.cu",
+        "upstream_path": "src/main/main_wms.cu",
+        "sha256": "bc5058aa51fddf50808dd362711f0e6b4f6b75ee36adbee9247f9945e48e9559"
+      },
+      {
+        "path": "third_party/gpumultisplit/src/random_generator.cpp",
+        "upstream_path": "src/random_generator.cpp",
+        "sha256": "881bfc1a29f60d7ee8063f50ba21cda390f0d511ce74fa381741642ac14a8906"
+      }
+    ]
   }
 ]

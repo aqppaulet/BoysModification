@@ -157,7 +157,9 @@ def main():
         'lscpu':capture(['lscpu']),'samples_per_process':10,'transfers_included':False,
         'nvidia_smi_before':capture(['nvidia-smi']),
         'permutation_check':'all sorted records, stable and bitwise, outside timing',
-        'scope':'A/CUB + necessary bits; B/stable hist-scan-scatter; C/authors CUDA Fallback scan; D/GPUOpen Onesweep kernels, full and circular lookback controls.',
+        'scope':'Previous A-D campaign plus actual 2017 GpuMultisplit BMS kernels adapted to Boys from paperkenny.pdf.',
+        'authors_multisplit_adapter':'BMS 64/128 buckets for 50/75 active categories; uint8 keys -> uint32 keys and uint32 indices; FP64 gather; all preparation and gather timed',
+        'authors_multisplit_port':'legacy __ballot/__shfl intrinsics changed to sync variants with active masks; published block/tile parameters retained; validation required on sm_86',
         'onesweep_adapter':'uint8 key -> uint32 inverted key + uint32 index, then gather FP64 x; all packing, initialization and gathering timed',
         'circular_control':'same GPUOpen kernel, state capacity=max(128,Nmax/4096) vs 128; original MAX_LOOK_BACK=64 unchanged',
         'fallback_adapter':'authors CSDLDFInclusive<8,4>, followed by inclusive-to-exclusive conversion, included in scan time',
@@ -233,7 +235,7 @@ def main():
             # in the smaller checks above; the complete permutation is checked here.
             status['state']='permutation_stress';atomic_json(out/'status.json',status)
             for scenario in ['single','incremental']:
-                for v in ['multisplit_fallback','onesweep_full','onesweep_circular']:
+                for v in ['multisplit_authors','multisplit_fallback','onesweep_full','onesweep_circular']:
                     for power in sorted({min(20,a.max_power),a.max_power}):
                         if not execute('permutation_stress',v,'cuda',scenario,power,0):
                             raise RuntimeError('No hay memoria para la comprobación completa de permutación')
