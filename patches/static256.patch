@@ -1,0 +1,56 @@
+diff --git a/src/d_single.cu b/src/d_single.cu
+--- a/src/d_single.cu
++++ b/src/d_single.cu
+@@ -81,16 +81,8 @@
+ void singleBulkEvaluation(Sortkey* g_key, double* g_x, 
+                           double* g_boys, double* g_table, int* g_cnt)
+ {
+-    __shared__ int s_pid;
+-    const int tid = blockDim.x * threadIdx.y + threadIdx.x; 
+-
+-    if (tid == 0) {
+-        s_pid = atomicAdd(g_cnt, 1);
+-    }
+-    __syncthreads();
+-
+-    const int pid = s_pid;
+-    const int iid = blockDim.x * blockDim.y * pid + tid;
++    const int tid = blockDim.x * threadIdx.y + threadIdx.x;
++    const int iid = blockDim.x * blockDim.y * blockIdx.x + tid;
+ 
+     const Sortkey key = g_key[iid];
+     const Degree n = key & 0b00111111;
+diff --git a/src/d_incremental.cu b/src/d_incremental.cu
+--- a/src/d_incremental.cu
++++ b/src/d_incremental.cu
+@@ -86,16 +86,8 @@
+ void incrementalBulkEvaluation(Sortkey* g_key, double* g_x, double* g_boys, 
+                                double* g_table, int* g_cnt, int num_inputs)
+ {
+-    __shared__ int s_pid;
+-    const int tid = blockDim.x * threadIdx.y + threadIdx.x; 
+-
+-    if (tid == 0) {
+-        s_pid = atomicAdd(g_cnt, 1);
+-    }
+-    __syncthreads();
+-
+-    const int pid = s_pid;
+-    const int iid = blockDim.x * blockDim.y * pid + tid;
++    const int tid = blockDim.x * threadIdx.y + threadIdx.x;
++    const int iid = blockDim.x * blockDim.y * blockIdx.x + tid;
+ 
+     const Sortkey key = g_key[iid];
+     const Degree n = key & 0b00111111;
+diff --git a/src/d_bulk.cu b/src/d_bulk.cu
+--- a/src/d_bulk.cu
++++ b/src/d_bulk.cu
+@@ -73,7 +73,7 @@
+     kernel_time["boys"] = 0.0f;
+ 
+     const int threadsPerWarp = 32;
+-    const int threadsPerBlock = 128;
++    const int threadsPerBlock = 256;
+     const int warpsPerBlock = threadsPerBlock / threadsPerWarp;
+     const int num_blocks = num_inputs / threadsPerBlock;
+     dim3 blocks(num_blocks);

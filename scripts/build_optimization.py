@@ -9,10 +9,10 @@ import shutil
 import subprocess
 import prepare
 from prepare_gpumultisplit import prepare_headers
+from pacheco_kernels import VARIANTS as PACHECO_VARIANTS, patch_kernels
 
 ROOT = Path(__file__).resolve().parents[1]
-VARIANTS = ('multisplit_authors', 'multisplit_fallback', 'onesweep_full', 'onesweep_circular',
-            'unsorted', 'cub_full', 'cub_bits', 'multisplit')
+VARIANTS = ('unsorted', 'cub_full', 'multisplit', 'multisplit_authors', *PACHECO_VARIANTS)
 
 def once(text, before, after):
     if text.count(before) != 1:
@@ -22,10 +22,12 @@ def once(text, before, after):
 def build(variant, arch, generate_only=False, max_power=22):
     if variant not in VARIANTS:
         raise ValueError(variant)
+    build_name = variant
+    variant, block_size, reuse = PACHECO_VARIANTS.get(variant, (variant, 0, False))
     sorting = variant != 'unsorted'
     binary = prepare.prepare('cuda', sorting, 1, arch, generate_only=True)
     src = binary.parent
-    dest = ROOT / 'build' / variant
+    dest = ROOT / 'build' / build_name
     if dest.exists():
         raise RuntimeError('Build already exists; use a fresh extraction: ' + str(dest))
     commands = json.loads((src / 'build-command.json').read_text())
@@ -106,6 +108,8 @@ def build(variant, arch, generate_only=False, max_power=22):
     printf("cub_version: %d\\n", CUB_VERSION);
     const int num_samples = 10;''')
     path.write_text(text)
+    if block_size or reuse:
+        patch_kernels(dest, block_size, reuse)
     (dest / 'build-command.json').write_text(json.dumps(commands, indent=2))
     if not generate_only:
         with (dest / 'compilation.log').open('w') as out:
@@ -115,7 +119,7 @@ def build(variant, arch, generate_only=False, max_power=22):
                     out.flush()
                     tail = (dest / 'compilation.log').read_text()[-5000:]
                     raise RuntimeError('Falló la compilación: ' + str(dest) + '\n' + tail)
-    receipt = {'variant': variant, 'arch': arch, 'compiled': not generate_only,
+    receipt = {'variant': build_name, 'arch': arch, 'compiled': not generate_only,
         'files': {str(p.relative_to(dest)): hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in dest.rglob('*') if p.is_file() and p.suffix in ('.cu', '.cpp', '.h', '.cuh')}}
     (dest / 'source_signature.json').write_text(json.dumps(receipt, indent=2))
