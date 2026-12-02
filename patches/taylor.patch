@@ -1,0 +1,118 @@
+diff --git a/src/d_single.cu b/src/d_single.cu
+--- a/src/d_single.cu
++++ b/src/d_single.cu
+@@ -8,6 +8,26 @@
+ #include <cuda.h>
+ #include "constants.h"
+ 
++
++static __device__ __forceinline__
++double boysTaylorAnchor(Degree n, double x, const double* table)
++{
++    static_assert(LUT_K_MAX == 7, "This variant uses the paper's seven Taylor terms");
++    const int ix = __double2uint_rd(x / LUT_XI_INTERVAL + 0.5);
++    const double delta = LUT_XI_INTERVAL * ix - x;
++    const double factorial_inv[] = {
++        1.0, 1.0, 1.0/2.0, 1.0/6.0, 1.0/24.0, 1.0/120.0, 1.0/720.0, 1.0/5040.0
++    };
++    double result = table[LUT_NUM_XI * n + ix];
++    double power = 1.0;
++    #pragma unroll
++    for (int k = 1; k <= LUT_K_MAX; ++k) {
++        power *= delta;
++        const double coefficient = power * factorial_inv[k];
++        result = __fma_rn(table[LUT_NUM_XI * (n + k) + ix], coefficient, result);
++    }
++    return result;
++}
+ 
+ __device__
+ double sOriginTaylorExpansion(Degree n, double x)
+@@ -30,20 +50,8 @@
+ __device__
+ double sGriddedTaylorExpansion(Degree n, double x, double* g_table)
+ {
+-    double numerator = 1.0;
+-    int factorial = 1;
+-    const int x_idx = __double2uint_rd(x / LUT_XI_INTERVAL + 0.5);
+-    const double delta_x = x - (LUT_XI_INTERVAL * x_idx);
+-    double boys = g_table[LUT_NUM_XI * n + x_idx];    // (n, x)
+-    //double boys = g_table[(25 + LUT_K_MAX) * x_idx + n];    // (x, n)
++    return boysTaylorAnchor(n, x, g_table);
+ 
+-    for (Degree k = 1; k <= LUT_K_MAX; ++k) {
+-        numerator *= -(delta_x);
+-        factorial *= k;
+-        boys += (g_table[LUT_NUM_XI * (n + k) + x_idx] * numerator) / factorial;
+-        //boys += (g_table[(25 + LUT_K_MAX) * x_idx + (n + k)] * numerator) / factorial;    // (x, n)
+-    }
+-    return boys;
+ }
+ 
+ 
+diff --git a/src/d_incremental.cu b/src/d_incremental.cu
+--- a/src/d_incremental.cu
++++ b/src/d_incremental.cu
+@@ -8,6 +8,26 @@
+ #include <cuda.h>
+ #include "constants.h"
+ 
++
++static __device__ __forceinline__
++double boysTaylorAnchor(Degree n, double x, const double* table)
++{
++    static_assert(LUT_K_MAX == 7, "This variant uses the paper's seven Taylor terms");
++    const int ix = __double2uint_rd(x / LUT_XI_INTERVAL + 0.5);
++    const double delta = LUT_XI_INTERVAL * ix - x;
++    const double factorial_inv[] = {
++        1.0, 1.0, 1.0/2.0, 1.0/6.0, 1.0/24.0, 1.0/120.0, 1.0/720.0, 1.0/5040.0
++    };
++    double result = table[LUT_NUM_XI * n + ix];
++    double power = 1.0;
++    #pragma unroll
++    for (int k = 1; k <= LUT_K_MAX; ++k) {
++        power *= delta;
++        const double coefficient = power * factorial_inv[k];
++        result = __fma_rn(table[LUT_NUM_XI * (n + k) + ix], coefficient, result);
++    }
++    return result;
++}
+ 
+ __device__
+ void iOriginTaylorExpansion(Degree n_prime, Degree n, double x, 
+@@ -37,26 +57,16 @@
+ void iGriddedTaylorExpansion(Degree n, double x, double* g_boys, 
+                              double* g_table, int num_inputs, int iid)
+ {
+-    double boys;
+-    double numerator;
+-    int factorial;
+-    const int x_idx = __double2uint_rd(x / LUT_XI_INTERVAL + 0.5);
+-    const double delta_x = x - (LUT_XI_INTERVAL * x_idx);
+-    
+-    for (Degree j = 0; j <= n; ++j) {
+-        numerator = 1.0;
+-        factorial = 1;
+-        boys = g_table[LUT_NUM_XI * j + x_idx];
+-        // boys = g_table[(25 + LUT_K_MAX) * x_idx + j];    // (x, n)
++    const double anchor = boysTaylorAnchor(n, x, g_table);
++    const double exp_neg_x = exp(-x);
++    const double twice_x = 2.0 * x;
++    double boys = anchor;
++    for (int j = n; j > 0; --j) {
++        g_boys[static_cast<std::size_t>(num_inputs) * j + iid] = boys;
++        boys = __fma_rn(twice_x, boys, exp_neg_x) * __drcp_rn(2 * j - 1);
++    }
++    g_boys[iid] = boys;
+ 
+-        for (Degree k = 1; k <= LUT_K_MAX; ++k) {
+-            numerator *= -(delta_x);
+-            factorial *= k;
+-            boys += (g_table[LUT_NUM_XI * (j + k) + x_idx] * numerator) / factorial;
+-            // boys += (g_table[(25 + LUT_K_MAX) * x_idx + (j + k)] * numerator) / factorial;
+-        }
+-        g_boys[num_inputs * j + iid] = boys;
+-    }
+ }
+ 
+ 

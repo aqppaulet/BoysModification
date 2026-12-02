@@ -157,7 +157,7 @@ def main():
         'lscpu':capture(['lscpu']),'samples_per_process':10,'transfers_included':False,
         'nvidia_smi_before':capture(['nvidia-smi']),
         'permutation_check':'all sorted records, stable and bitwise, outside timing',
-        'scope':'Previous A-D campaign plus actual 2017 GpuMultisplit BMS kernels adapted to Boys from paperkenny.pdf.',
+        'scope':'Pacheco-inspired fixed GPU work assignment and reduced redundant numerical work, on CUB and both Multisplit implementations.',
         'authors_multisplit_adapter':'BMS 64/128 buckets for 50/75 active categories; uint8 keys -> uint32 keys and uint32 indices; FP64 gather; all preparation and gather timed',
         'authors_multisplit_port':'legacy __ballot/__shfl intrinsics changed to sync variants with active masks; published block/tile parameters retained; validation required on sm_86',
         'onesweep_adapter':'uint8 key -> uint32 inverted key + uint32 index, then gather FP64 x; all packing, initialization and gathering timed',
@@ -228,15 +228,15 @@ def main():
             status['state']='validation';atomic_json(out/'status.json',status)
             for scenario in ['single','incremental']:
                 for v,backend in combinations:
-                    for power,xmax in [(15,40),(10,0)]:
+                    for power,xmax in [(15,40),(10,0),(17,8.5)]:
                         if not execute('validation',v,backend,scenario,power,0,xmax):
                             raise RuntimeError('No hay memoria para completar la validación previa')
             # Exercise actual ring reuse before any benchmark conclusions. GMP stays
             # in the smaller checks above; the complete permutation is checked here.
             status['state']='permutation_stress';atomic_json(out/'status.json',status)
             for scenario in ['single','incremental']:
-                for v in ['multisplit_authors','multisplit_fallback','onesweep_full','onesweep_circular']:
-                    for power in sorted({min(20,a.max_power),a.max_power}):
+                for v in ['cub_static_reuse','multisplit_static_reuse','bms_static_reuse']:
+                    for power in [a.max_power]:
                         if not execute('permutation_stress',v,'cuda',scenario,power,0):
                             raise RuntimeError('No hay memoria para la comprobación completa de permutación')
             status['state']='benchmark';atomic_json(out/'status.json',status)
