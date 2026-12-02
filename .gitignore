@@ -1,0 +1,7 @@
+/build/
+/results/
+/resultados/
+__pycache__/
+*.py[cod]
+*.o
+/bboys

@@ -1,0 +1,44 @@
+[
+  {
+    "repository": "GPUOpen-LibrariesAndSDKs/Orochi",
+    "commit": "1a3b0c00521912722a32175504c48e847f475bc8",
+    "files": [
+      {
+        "path": "third_party/orochi/ParallelPrimitives/RadixSortKernels.h",
+        "upstream_path": "ParallelPrimitives/RadixSortKernels.h",
+        "sha256": "bcd93ca9637a006f4977ab02d582217017630b78fb0acc7639f4b9bddb1445d6"
+      },
+      {
+        "path": "third_party/orochi/ParallelPrimitives/RadixSortConfigs.h",
+        "upstream_path": "ParallelPrimitives/RadixSortConfigs.h",
+        "sha256": "041f0f117f7a4a2c7a898cb1fa8f88f75f89008ce760ff0189e2269716519774"
+      }
+    ]
+  },
+  {
+    "repository": "b0nes164/Decoupled-Fallback-Paper",
+    "commit": "02958924d29b91be0657363608d9c94059680dc4",
+    "files": [
+      {
+        "path": "third_party/fallback/CSDLDF.cuh",
+        "upstream_path": "artifact/CUDA/CSDLDF.cuh",
+        "sha256": "d04e703cd55efea4a26d20840efa5632fe76153f557a55004de688af18357b30"
+      },
+      {
+        "path": "third_party/fallback/ScanCommon.cuh",
+        "upstream_path": "artifact/CUDA/ScanCommon.cuh",
+        "sha256": "610453d7cd7427e8f4c086770e4cf3bcac66f11b67f34caf3013e137031f15de"
+      },
+      {
+        "path": "third_party/fallback/Utils.cuh",
+        "upstream_path": "artifact/CUDA/Utils.cuh",
+        "sha256": "acb06dfd9a4b70478a340f228f6d655eb3a1a3689c7569e65e89317e09ded0c2"
+      },
+      {
+        "path": "third_party/fallback/LICENSE",
+        "upstream_path": "LICENSE",
+        "sha256": "2afa5df046262ad41f354b1bce953906d5f9fbfac4b729a7c46c75aee4b1e99e"
+      }
+    ]
+  }
+]
